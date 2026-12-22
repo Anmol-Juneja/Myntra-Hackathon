@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | StyleMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="checkout-container">
+
+        <h1>STYLE<span>MATE</span></h1>
+        <h2>Checkout</h2>
+
+        <div class="checkout-card">
+
+            <h3>Delivery Details</h3>
+
+            <input type="text" id="customerName"
+                placeholder="Full Name">
+
+            <input type="text" id="customerPhone"
+                placeholder="Phone Number">
+
+            <textarea id="customerAddress"
+                placeholder="Full Delivery Address"></textarea>
+
+            <h3>Order Summary</h3>
+
+            <div id="checkoutSummary"></div>
+
+            <h2 id="checkoutTotal">Total: ₹0</h2>
+
+            <button onclick="placeOrder()">Place Order</button>
+            <p id="orderMessage"></p>
+
+            <button onclick="closeCheckout()">Back to Shopping</button>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

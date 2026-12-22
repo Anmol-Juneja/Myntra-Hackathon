@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | StyleMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <div class="auth-brand">
+            <h1>STYLE<span>MATE</span></h1>
+            <p>Your Style. Your Identity.</p>
+        </div>
+
+        <div class="auth-card">
+
+            <div id="loginBox">
+                <h2>Welcome Back!</h2>
+                <p>Login to continue your fashion journey.</p>
+
+                <form onsubmit="return demoLogin(event)">
+
+                    <label>Email Address</label>
+                    <input type="email" id="authEmail"
+                        placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="authPassword"
+                        placeholder="Enter your password" required>
+
+                    <button type="submit">LOGIN</button>
+                </form>
+
+                <p class="auth-switch">
+                    New to StyleMate?
+                    <a href="#" onclick="showSignup(); return false;">
+                        Create Account
+                    </a>
+                </p>
+            </div>
+
+            <div id="signupBox" style="display:none;">
+
+                <h2>Create Account</h2>
+                <p>Join StyleMate today!</p>
+
+                <form onsubmit="return demoSignup(event)">
+
+                    <label>Your Name</label>
+                    <input type="text" id="signupName"
+                        placeholder="Enter your name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail"
+                        placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="signupPassword"
+                        placeholder="Create password" required>
+
+                    <button type="submit">SIGN UP</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" onclick="showLoginForm(); return false;">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

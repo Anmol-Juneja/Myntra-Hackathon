@@ -8,186 +8,416 @@
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">STYLE<span>MATE</span></div>
+<header>
+    <nav class="navbar">
+
+        <div class="logo">STYLE<span>MATE</span></div>
+
+        <div class="nav-links">
+            <a href="#" onclick="filterCategory('Men'); return false;">MEN</a>
+            <a href="#" onclick="filterCategory('Women'); return false;">WOMEN</a>
+            <a href="#" onclick="filterCategory('Kids'); return false;">KIDS</a>
+            <a href="#" onclick="filterCategory('Footwear'); return false;">FOOTWEAR</a>
             <a href="#outfitBuilder">OUTFIT BUILDER</a>
-<a href="#sizeAdvisor">SIZE ADVISOR</a>
-<a href="#dashboard">DASHBOARD</a>
+            <a href="#sizeAdvisor">SIZE ADVISOR</a>
+            <a href="#dashboard">DASHBOARD</a>
+        </div>
 
-            <div class="nav-links">
-    <a href="#" onclick="filterCategory('Men'); return false;">MEN</a>
-    <a href="#" onclick="filterCategory('Women'); return false;">WOMEN</a>
-    <a href="#" onclick="filterCategory('Kids'); return false;">KIDS</a>
-    <a href="#" onclick="filterCategory('Footwear'); return false;">FOOTWEAR</a>
-            </div>  
-
+        <div class="nav-search">
+            <span>⌕</span>
             <input type="text" id="searchInput"
                 placeholder="Search for products, brands and more">
+        </div>
 
-            <div class="nav-icons">
-                <span>Profile</span>
-                <span>Wishlist</span>
-                <span onclick="showCart()" style="cursor:pointer;">
-    Bag (<span id="cartCount">0</span>)
-</span>
+        <div class="nav-icons">
+            <span onclick="showProfileSidebar()" style="cursor:pointer;">
+                ♙ <small>Profile</small>
+            </span>
+
+            <span onclick="document.getElementById('wishlist').scrollIntoView({behavior:'smooth'})">
+                ♡<small>Wishlist</small>
+            </span>
+
+            <span onclick="showCart()">
+                ♧<small>Bag (<span id="cartCount">0</span>)</small>
+            </span>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <p class="tagline">YOUR STYLE, YOUR RULES</p>
+            <h1>Build Your Perfect Outfit.</h1>
+            <p>Discover fashion, mix your looks and find your perfect fit.</p>
+            <button onclick="scrollToProducts()">Explore Collection</button>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2>Trending Collections</h2>
+        <p>Find your next favourite look.</p>
+
+        <div class="sort-container">
+            <label for="sortProducts">Sort By:</label>
+            <select id="sortProducts" onchange="sortProducts()">
+                <option value="">Recommended</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+<div class="smart-filters">
+
+    <select id="occasionFilter" onchange="applyFilters()">
+        <option value="">All Occasions</option>
+        <option value="Casual">Casual</option>
+        <option value="Ethnic">Ethnic</option>
+        <option value="Party">Party</option>
+        <option value="Office">Office</option>
+    </select>
+
+    <select id="budgetFilter" onchange="applyFilters()">
+        <option value="">All Budgets</option>
+        <option value="500">Under ₹500</option>
+        <option value="1000">Under ₹1000</option>
+        <option value="2000">Under ₹2000</option>
+    </select>
+
+    <select id="sizeFilter" onchange="applyFilters()">
+        <option value="">All Sizes</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+    </select>
+
+</div>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="productDetails" style="display:none;">
+        <button onclick="closeProductDetails()">← Back to Products</button>
+        <div id="productDetailsContent"></div>
+    </section>
+
+    <section class="cart-section" id="cartSection">
+        <h2>My Shopping Bag</h2>
+        <div id="cartItems"></div>
+        <h3>Total: ₹<span id="cartTotal">0</span></h3>
+        <button onclick="checkout()">Proceed to Checkout</button>
+    </section>
+
+    <section id="wishlist">
+        <h2>My Wishlist ❤️</h2>
+        <p>Saved Products: <span id="wishlistCount">0</span></p>
+        <div id="wishlistItems"></div>
+    </section>
+
+    <section class="feedback-section" id="feedback">
+        <h2>Share Your Fit Experience</h2>
+        <p>Help us improve our size recommendations.</p>
+
+        <div class="feedback-form">
+            <label>Product Name</label>
+            <input type="text" id="feedbackProduct"
+                placeholder="Enter product name">
+
+            <label>How was the fit?</label>
+            <select id="fitRating">
+                <option value="Perfect">Perfect Fit</option>
+                <option value="Too Tight">Too Tight</option>
+                <option value="Too Loose">Too Loose</option>
+            </select>
+
+            <label>Return Reason (If applicable)</label>
+<select id="returnReason">
+    <option value="">No Return</option>
+    <option value="Size Too Small">Size Too Small</option>
+    <option value="Size Too Large">Size Too Large</option>
+    <option value="Poor Fit">Poor Fit</option>
+    <option value="Different From Image">Different From Image</option>
+    <option value="Other">Other</option>
+</select>
+
+            <label>Your Feedback</label>
+            <textarea id="feedbackText"
+                placeholder="Share your experience..."></textarea>
+
+            <button onclick="submitFeedback()">Submit Feedback</button>
+            <div id="feedbackResult"></div>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+        <h2>Store Insights Dashboard</h2>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Total Products</h3>
+                <h2 id="totalProducts">0</h2>
             </div>
-        </nav>
-    </header>
+            <div class="insights-container">
 
-    <main>
-        <section class="hero">
-            <div>
-                <p class="tagline">YOUR STYLE, YOUR RULES</p>
-                <h1>Build Your Perfect Outfit.</h1>
-                <p>Discover fashion, mix your looks and find your perfect fit.</p>
-                <button onclick="scrollToProducts()">Explore Collection</button>
+    <div class="insight-card">
+        <h3>Most Saved Outfits</h3>
+        <div id="mostSavedOutfits">
+            No saved outfits yet.
+        </div>
+    </div>
+
+    <div class="insight-card">
+        <h3>Top Sizing Issues</h3>
+        <div id="topSizingIssues">
+            No sizing feedback yet.
+        </div>
+    </div>
+
+</div>
+
+            <div class="dashboard-card">
+                <h3>Cart Items</h3>
+                <h2 id="dashboardCart">0</h2>
             </div>
-        </section>
 
-        <section class="products-section" id="products">
-            <h2>Trending Collections</h2>
-            <p>Find your next favourite look.</p>
+            <div class="dashboard-card">
+                <h3>Feedback Received</h3>
+                <h2 id="totalFeedback">0</h2>
+            </div>
+        </div>
+    </section>
 
-            <div class="product-grid" id="productGrid"></div>
-        </section>
-        <section class="cart-section" id="cartSection">
-    <h2>My Shopping Bag</h2>
-    <div id="cartItems"></div>
+    <section id="orderHistory">
+        <h2>My Orders</h2>
+        <div id="orderHistoryItems">
+            <p>No orders placed yet.</p>
+        </div>
+    </section>
 
-    <h3>Total: ₹<span id="cartTotal">0</span></h3>
+    <section id="loginSection" style="display:none;">
+        <h2>Welcome to StyleMate</h2>
+        <div class="login-box">
+            <h3>Login / Signup</h3>
+            <input type="text" id="loginName" placeholder="Enter your name">
+            <input type="email" id="loginEmail" placeholder="Enter your email">
+            <button onclick="loginUser()">Continue</button>
+            <button onclick="closeLogin()">Close</button>
+        </div>
+    </section>
 
-    <button onclick="checkout()">Proceed to Checkout</button>
-</section>
-<section class="feedback-section" id="feedback">
+    <section class="outfit-section" id="outfitBuilder">
+        <h2>Build Your Own Outfit</h2>
+        <p>Mix and match to create your perfect look.</p>
 
-    <h2>Share Your Fit Experience</h2>
-    <p>Help us improve our size recommendations.</p>
+        <div class="outfit-options">
+            <div class="outfit-item">
+                <h3>Select Top</h3>
+                <select id="topSelect" onchange="calculateOutfit()">
+                    <option value="0">Choose Top</option>
+                    <option value="899">White Shirt - ₹899</option>
+                    <option value="1199">Black T-Shirt - ₹1199</option>
+                </select>
+            </div>
 
-    <div class="feedback-form">
+            <div class="outfit-item">
+                <h3>Select Bottom</h3>
+                <select id="bottomSelect" onchange="calculateOutfit()">
+                    <option value="0">Choose Bottom</option>
+                    <option value="1299">Blue Jeans - ₹1299</option>
+                    <option value="999">Black Trousers - ₹999</option>
+                </select>
+            </div>
 
-        <label>Product Name</label>
-        <input type="text" id="feedbackProduct"
-            placeholder="Enter product name">
-
-        <label>How was the fit?</label>
-        <select id="fitRating">
-            <option value="Perfect">Perfect Fit</option>
-            <option value="Too Tight">Too Tight</option>
-            <option value="Too Loose">Too Loose</option>
-        </select>
-
-        <label>Your Feedback</label>
-        <textarea id="feedbackText"
-            placeholder="Share your experience..."></textarea>
-
-        <button onclick="submitFeedback()">Submit Feedback</button>
-
-        <div id="feedbackResult"></div>
-
-    </div>
-
-</section>
-<section class="dashboard-section" id="dashboard">
-
-    <h2>Store Insights Dashboard</h2>
-
-    <div class="dashboard-grid">
-
-        <div class="dashboard-card">
-            <h3>Total Products</h3>
-            <h2 id="totalProducts">0</h2>
+            <div class="outfit-item">
+                <h3>Select Shoes</h3>
+                <select id="shoesSelect" onchange="calculateOutfit()">
+                    <option value="0">Choose Shoes</option>
+                    <option value="1999">Sneakers - ₹1999</option>
+                    <option value="1499">Casual Shoes - ₹1499</option>
+                </select>
+            </div>
         </div>
 
-        <div class="dashboard-card">
-            <h3>Cart Items</h3>
-            <h2 id="dashboardCart">0</h2>
+        <div class="outfit-total">
+            <h3>Total Outfit Price</h3>
+            <h2 id="outfitPrice">₹0</h2>
+            <button onclick="addOutfitToBag()">Add Complete Outfit to Bag</button>
+            <button onclick="saveOutfit()">Save Outfit to Profile</button>
+            <button onclick="shareOutfit()">Share Outfit Link</button>
         </div>
+    </section>
 
-        <div class="dashboard-card">
-            <h3>Feedback Received</h3>
-            <h2 id="totalFeedback">0</h2>
-        </div>
+    <section class="size-section" id="sizeAdvisor">
+        <h2>Smart Size & Fit Advisor</h2>
+        <p>Find a comfortable starting size for your outfit.</p>
 
-    </div>
+        <div class="size-form">
+    
+            <label>Chest Measurement (cm)</label>
+<input type="number" id="chest" placeholder="Example: 95">
 
-</section>
-        <section class="outfit-section" id="outfitBuilder">
-
-    <h2>Build Your Own Outfit</h2>
-    <p>Mix and match to create your perfect look.</p>
-
-    <div class="outfit-options">
-
-        <div class="outfit-item">
-            <h3>Select Top</h3>
-            <select id="topSelect" onchange="calculateOutfit()">
-                <option value="0">Choose Top</option>
-                <option value="899">White Shirt - ₹899</option>
-                <option value="1199">Black T-Shirt - ₹1199</option>
+<label>Waist Measurement (cm)</label>
+<input type="number" id="waist" placeholder="Example: 80">
+            <label>Fit Preference</label>
+            <select id="fitPreference">
+                <option value="regular">Regular Fit</option>
+                <option value="slim">Slim Fit</option>
+                <option value="relaxed">Relaxed Fit</option>
             </select>
+
+            <button onclick="recommendSize()">Find My Size</button>
+            <div id="sizeResult"></div>
+            <div id="sizeConfidence"></div>
+        </div>
+        <div class="size-chart">
+    <h3>Size Reference Chart</h3>
+
+    <table>
+        <tr>
+            <th>Size</th>
+            <th>Chest (cm)</th>
+            <th>Waist (cm)</th>
+        </tr>
+        <tr>
+            <td>S</td>
+            <td>86–91</td>
+            <td>71–76</td>
+        </tr>
+        <tr>
+            <td>M</td>
+            <td>92–97</td>
+            <td>77–82</td>
+        </tr>
+        <tr>
+            <td>L</td>
+            <td>98–103</td>
+            <td>83–88</td>
+        </tr>
+        <tr>
+            <td>XL</td>
+            <td>104–109</td>
+            <td>89–94</td>
+        </tr>
+    </table>
+</div>
+    </section>
+
+</main>
+
+<footer class="main-footer">
+    <div class="footer-content">
+
+        <div class="footer-about">
+            <h2>STYLE<span>MATE</span></h2>
+            <p>Your style, your choice. Discover fashion with StyleMate.</p>
         </div>
 
-        <div class="outfit-item">
-            <h3>Select Bottom</h3>
-            <select id="bottomSelect" onchange="calculateOutfit()">
-                <option value="0">Choose Bottom</option>
-                <option value="1299">Blue Jeans - ₹1299</option>
-                <option value="999">Black Trousers - ₹999</option>
-            </select>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#products">Shop</a>
+            <a href="#wishlist">Wishlist</a>
+            <a href="#orderHistory">My Orders</a>
         </div>
 
-        <div class="outfit-item">
-            <h3>Select Shoes</h3>
-            <select id="shoesSelect" onchange="calculateOutfit()">
-                <option value="0">Choose Shoes</option>
-                <option value="1999">Sneakers - ₹1999</option>
-                <option value="1499">Casual Shoes - ₹1499</option>
-            </select>
+        <div class="footer-support">
+            <h3>Customer Support</h3>
+            <p>About Us</p>
+            <p>Contact Us</p>
+            <p>Help & Support</p>
         </div>
 
     </div>
 
-    <div class="outfit-total">
-        <h3>Total Outfit Price</h3>
-        <h2 id="outfitPrice">₹0</h2>
-        <button onclick="addOutfitToBag()">Add Complete Outfit to Bag</button>
-    </div>
-
-</section>
-<section class="size-section" id="sizeAdvisor">
-
-    <h2>Smart Size & Fit Advisor</h2>
-    <p>Find a comfortable starting size for your outfit.</p>
-
-    <div class="size-form">
-
-        <label>Height (cm)</label>
-        <input type="number" id="height" placeholder="Example: 175">
-
-        <label>Weight (kg)</label>
-        <input type="number" id="weight" placeholder="Example: 65">
-
-        <label>Fit Preference</label>
-        <select id="fitPreference">
-            <option value="regular">Regular Fit</option>
-            <option value="slim">Slim Fit</option>
-            <option value="relaxed">Relaxed Fit</option>
-        </select>
-
-        <button onclick="recommendSize()">Find My Size</button>
-
-        <div id="sizeResult"></div>
-
-    </div>
-
-</section>
-    </main>
-
-    <footer>
+    <div class="footer-bottom">
         <p>© 2026 StyleMate | Smart Outfit Builder</p>
-    </footer>
+    </div>
+</footer>
 
-    <script src="script.js"></script>
+<button id="backToTop" onclick="window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+})">
+    ↑ Back to Top
+</button>
+
+<!-- PROFILE SIDEBAR -->
+
+<div id="profileOverlay" onclick="closeProfileSidebar()"></div>
+
+<div id="profileSidebar">
+
+    <div class="profile-header">
+        <h2>My Account</h2>
+        <button onclick="closeProfileSidebar()">✕</button>
+    </div>
+
+    <div class="profile-user">
+        <div class="profile-avatar">👤</div>
+        <div>
+            <h3 id="profileUserName">Welcome to StyleMate</h3>
+            <p>Manage your account</p>
+        </div>
+    </div>
+
+    <div class="profile-menu">
+
+        <h4>MY ACCOUNT</h4>
+
+        <button onclick="showProfileInfo()">👤 My Profile</button>
+        <button onclick="openProfileSection('orderHistory')">📦 My Orders</button>
+        <button onclick="openProfileSection('wishlist')">❤️ My Wishlist</button>
+        <button onclick="openProfileSection('cartSection')">🛍️ My Shopping Bag</button>
+
+        <h4>MORE</h4>
+
+        <button onclick="showAddressBook()">📍 Address Book</button>
+        <button onclick="showFAQs()">❓ FAQs</button>
+        <button onclick="showHelpCenter()">🎧 Help Center</button>
+
+        <h4>ACCOUNT</h4>
+
+        <button onclick="profileLogout()">↪ Logout</button>
+
+    </div>
+</div>
+
+<!-- MY PROFILE PAGE -->
+
+<div id="myProfilePage" style="display:none;">
+
+    <div class="my-profile-container">
+
+        <h2>My Profile</h2>
+        <p>Manage your personal information</p>
+
+        <div class="my-profile-card">
+
+            <div class="profile-avatar">👤</div>
+
+            <h3 id="myProfileName">Your Name</h3>
+
+            <div class="profile-field">
+                <label>Full Name</label>
+                <p id="myProfileNameDetails">Not added</p>
+            </div>
+
+            <div class="profile-field">
+                <label>Email Address</label>
+                <p id="myProfileEmail">Not added</p>
+            </div>
+            <div class="saved-outfits-section">
+    <h3>My Saved Outfits</h3>
+    <div id="savedOutfitsList"></div>
+</div>
+            <button onclick="closeMyProfile()">Back to Shopping</button>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
