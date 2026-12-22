@@ -126,3 +126,4 @@ LNCT Bhopal
 📌 Project Status
 
 Frontend prototype with interactive shopping features and mock checkout functionality.
+StyleMate GitHub Pages deployment update.
